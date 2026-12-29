@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏化学习拆解课 · 浮岛大富翁</title>
+<style>
+{{FILE:style.css}}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#hero"><span class="brand-ico">🏝️</span><span>浮岛大富翁 <i>· 游戏化学习拆解课</i></span></a>
+    <nav class="nav-dots" id="nav-dots"></nav>
+    <div class="top-actions">
+      <div class="xp-chip" title="完成互动任务获得 XP"><span>⚡</span><b id="xp-num">0</b><small>XP</small></div>
+      <a class="btn btn-primary btn-sm" href="{{LINK_GAME}}" target="_blank" rel="noopener">🎮 打开学习游戏</a>
+    </div>
+  </div>
+  <div class="xp-bar"><i id="xp-progress"></i></div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>📺 从一段 67 秒的视频开始</span> <i>游戏化学习 · 交互拆解课</i></div>
+        <h1>把每一道题，<br>变成一次<span class="hl">冒险</span>。</h1>
+        <p class="hero-lead">一段 3D 大富翁宣传片里，藏着一套完整的「学习闭环」：掷骰子、答题抢地、爆金币养奶龙、四人开黑互坑，最后交出一张带红笔批改的模拟卷。这节课，我们把它一层层拆开，再亲手做一版能上传自己题库的学习游戏。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#s1">开始拆解 ↓</a>
+          <a class="btn btn-ghost btn-lg" href="{{LINK_GAME}}" target="_blank" rel="noopener">🎮 直接玩浮岛大富翁 ↗</a>
+        </div>
+        <div class="hero-tags"><span>7 个关卡</span><span>4 个互动实验</span><span>约 15 分钟</span><span>配套离线单文件游戏</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-frame">
+          <img class="art-island" src="{{A:island_bg}}" alt="3D 浮空岛">
+          <div class="float-badge fb1">⚡ 极速暴击 <b>×1.5</b></div>
+          <div class="float-badge fb2">🏰 王冠城堡 <b>Lv.2</b></div>
+          <div class="float-badge fb3">💰 抢购成功 <b>+253</b></div>
+        </div>
+        <div class="hero-dragon">
+          <img src="{{A:pet_dragon}}" alt="小奶龙">
+          <div class="dragon-say">答对题目，我就长大啦！</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat"><b data-count="67">0</b><span>秒视频，讲透一个学习闭环</span></div>
+      <div class="stat"><b data-count="16246">0</b><span>道按考点整理的真题（宣传口径）</span></div>
+      <div class="stat"><b data-count="7579">0</b><span>道语文题 · 英语 5057 道</span></div>
+      <div class="stat"><b data-count="1282">0</b><span>条评论，问的是同一句话</span></div>
+    </div>
+    <p class="stat-note">※ 以上数字来自视频中的宣传表述，这里用于理解「题库体量」与「家长真实需求」，并非本学习游戏内置题量。</p>
+  </section>
+
+  <!-- ============ 第 1 关：视频拆解 ============ -->
+  <section id="s1" class="lesson">
+    <div class="sec-head">
+      <span class="lv">第 1 关</span>
+      <h2>67 秒里，究竟发生了什么？</h2>
+      <p>把视频按时间轴切成 5 段，看它怎样一步步把「刷题」包装成「想玩」。</p>
+    </div>
+    <div class="timeline-grid">
+      <div class="chapter-list" id="chapter-list"></div>
+      <div class="chapter-detail glass" id="chapter-detail"></div>
+    </div>
+    <div class="takeaway" data-reward="s1"><span>💡 一句话带走</span><b>家长要的不是游戏皮肤，而是「对得上教材、看得到结果」的练习。</b><span class="done-tag">已完成 +20 XP</span></div>
+  </section>
+
+  <!-- ============ 第 2 关：核心循环 ============ -->
+  <section id="s2" class="lesson alt">
+    <div class="sec-head">
+      <span class="lv">第 2 关</span>
+      <h2>学习闭环：为什么一局接一局？</h2>
+      <p>点击圆环上的任意节点，看它对应的游戏动作与学习功能。</p>
+    </div>
+    <div class="loop-wrap">
+      <div class="loop-diagram">
+        <svg id="loop-svg" viewBox="0 0 700 700" aria-label="学习闭环示意图"></svg>
+        <div class="loop-center">
+          <span class="lc-kicker">核心循环</span>
+          <b id="lc-title">掷骰子走格子</b>
+          <p id="lc-desc"></p>
+        </div>
+      </div>
+      <div class="loop-side">
+        <div class="card soft-card" id="loop-detail"></div>
+        <div class="card soft-card">
+          <h3>🎭 为什么还要角色与奶龙？</h3>
+          <p class="small">纯刷题没有「我」的痕迹。角色、披风、地产和小奶龙让学习结果变成可拥有的资产，产生「再攒一点」的目标梯度。</p>
+          <div class="char-strip" id="char-strip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="entry-grid" id="entry-grid"></div>
+    <div class="takeaway" data-reward="s2"><span>💡 一句话带走</span><b>把题目放进「决策点」，而不是把试卷原样搬进游戏。</b><span class="done-tag">已完成 +20 XP</span></div>
+  </section>
+
+  <!-- ============ 第 3 关：设计原理 ============ -->
+  <section id="s3" class="lesson">
+    <div class="sec-head">
+      <span class="lv">第 3 关</span>
+      <h2>孩子自己喊「再来一局」的 6 个秘密</h2>
+      <p>每个原理都能在视频里找到具体设计，也都能搬到课堂里。</p>
+    </div>
+    <div class="principle-grid" id="principle-grid"></div>
+    <div class="diag-box card">
+      <div class="diag-head"><span class="diag-ico">🩺</span><div><h3>设计诊断小练习</h3><p>读场景，判断它主要利用了哪条原理（3 题）</p></div><span class="diag-prog" id="diag-prog">0 / 3</span></div>
+      <div id="diag-body"></div>
+    </div>
+    <div class="takeaway" data-reward="s3"><span>💡 一句话带走</span><b>游戏化不是加积分，而是把「即时反馈、成长感与适度风险」设计进每一步。</b><span class="done-tag">已完成 +30 XP</span></div>
+  </section>
+
+  <!-- ============ 第 4 关：一题体验 ============ -->
+  <section id="s4" class="lesson alt">
+    <div class="sec-head">
+      <span class="lv">第 4 关</span>
+      <h2>亲手跑一遍：一道题值多少星币？</h2>
+      <p>这就是配套游戏里的真实答题卡。试着 5 秒内作答，看看「极速暴击」怎么算。</p>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo-quiz" id="demo-quiz"></div>
+      <div class="demo-ledger card">
+        <h3>🧮 奖励怎么算出来的？</h3>
+        <p class="small">规则透明，学生才愿意为了「算得更快」多练一轮。</p>
+        <div id="demo-ledger-body" class="ledger-body">
+          <div class="ledger-empty">选一个答案，这里会逐项列出结算过程 ↓</div>
+        </div>
+        <div class="ledger-pet">
+          <img src="{{A:pet_dragon}}" alt="小奶龙">
+          <div><b>小奶龙 Lv.3 · 少年龙</b><p>金币奖励加成 <strong>+12%</strong>；每答对一题获得龙粮，攒够就进化。</p></div>
+        </div>
+        <a class="btn btn-primary btn-md full" href="{{LINK_GAME}}" target="_blank" rel="noopener">🎮 去完整游戏里体验 28 格浮岛 →</a>
+      </div>
+    </div>
+    <div class="takeaway" data-reward="s4"><span>💡 一句话带走</span><b>把「答对 +150」变成「极速 ×1.5 + 龙粮加成 + 半价抢地」，同样的题，动机完全不同。</b><span class="done-tag">已完成 +30 XP</span></div>
+  </section>
+
+  <!-- ============ 第 5 关：终局反馈 ============ -->
+  <section id="s5" class="lesson">
+    <div class="sec-head">
+      <span class="lv">第 5 关</span>
+      <h2>一局结束，真正的学习才刚开始</h2>
+      <p>视频后半段最打动家长的不是「孩子玩得开心」，而是那张带红笔批改的模拟卷与进步曲线。</p>
+    </div>
+    <div class="report-grid">
+      <div class="paper-card" id="paper-card">
+        <div class="paper-top">
+          <div><span class="paper-eyebrow">FINAL REPORT · 配套游戏结算样例</span><h3>知识模拟卷 · 信息科技七年级</h3><p>共作答 4 题 · 正确 3 题 · 正确率 75%</p></div>
+          <div class="score-stamp">75<span>分</span></div>
+        </div>
+        <div class="paper-filters"><button class="fchip active" data-f="all">全部题目</button><button class="fchip" data-f="wrong">只看错题</button></div>
+        <div class="paper-items" id="paper-items"></div>
+      </div>
+      <div class="report-side">
+        <div class="card curve-card">
+          <h3>📈 历史进步曲线</h3>
+          <p class="small">一局分数会波动，但曲线向上，就是看得见的成长。</p>
+          <div id="curve-svg"></div>
+          <div class="curve-delta">较第一局 <b>+17 分</b> · 已建立连续 4 局记录</div>
+        </div>
+        <div class="card wb-loop">
+          <h3>📕 错题本闭环</h3>
+          <div class="wb-steps"><span>① 答错自动入库</span><i>→</i><span>② 用错题本开一局</span><i>→</i><span>③ 答对自动移出</span></div>
+          <p class="small">错题不是「记下来就完了」，要有下一次把它答对的机制。</p>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway" data-reward="s5"><span>💡 一句话带走</span><b>分数只是快照，红笔解析 + 错题再练 + 进步曲线，才构成完整的反馈。</b><span class="done-tag">已完成 +20 XP</span></div>
+  </section>
+
+  <!-- ============ 第 6 关：搬进课堂 ============ -->
+  <section id="s6" class="lesson alt">
+    <div class="sec-head">
+      <span class="lv">第 6 关</span>
+      <h2>把这套方法带回课堂或家里</h2>
+      <p>不依赖网络、不依赖服务器：一张大屏 + 一份自己的题库，就能上一节「上头」的复习课。</p>
+    </div>
+    <div class="class-grid">
+      <div class="card flow-table">
+        <h3>⏱ 45 分钟课堂流程</h3>
+        <table>
+          <thead><tr><th>时间</th><th>环节</th><th>教师动作</th><th>对应设计</th></tr></thead>
+          <tbody>
+            <tr><td>5′</td><td>选题库分组</td><td>上传本节考点题，分成 4 队</td><td>教材对应</td></tr>
+            <tr><td>8′</td><td>规则 + 试玩</td><td>演示掷骰、抢地、极速暴击</td><td>即时反馈</td></tr>
+            <tr><td>20′</td><td>轮答对抗</td><td>组织 6–8 回合，鼓励「答题免租」</td><td>社交竞争 / 风险决策</td></tr>
+            <tr><td>7′</td><td>试卷讲评</td><td>打印或投屏模拟卷，聚焦错题</td><td>红笔解析</td></tr>
+            <tr><td>5′</td><td>错题回炉</td><td>选中「我的错题本」再开一局</td><td>间隔复习</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card format-card">
+        <h3>📤 自定义题库：3 种万能格式</h3>
+        <p class="small">在准备页点「上传自定义题库」，支持 Word / Excel / TXT / CSV / JSON 或直接在网页粘贴。</p>
+        <div class="fmt-tabs" id="fmt-tabs"><button class="active" data-fmt="block">标准题块</button><button data-fmt="line">一行一题</button><button data-fmt="json">JSON</button></div>
+        <pre class="fmt-code" id="fmt-code"></pre>
+        <a class="btn btn-gold btn-md full" href="{{LINK_GAME}}" target="_blank" rel="noopener">📤 去游戏里上传我的题库 ↗</a>
+      </div>
+    </div>
+    <div class="card checklist-card">
+      <div class="cl-head"><h3>✅ 上课前自查清单</h3><span id="cl-count">0 / 5</span></div>
+      <div class="cl-items" id="cl-items"></div>
+      <div class="cl-bar"><i id="cl-progress"></i></div>
+    </div>
+    <div class="takeaway" data-reward="s6"><span>💡 一句话带走</span><b>技术越简单越容易落地：老师只需要准备「题」，游戏负责把题变成「局」。</b><span class="done-tag">已完成 +30 XP</span></div>
+  </section>
+
+  <!-- ============ 通关测验 ============ -->
+  <section id="quiz" class="lesson final">
+    <div class="sec-head center">
+      <span class="lv">通关测验</span>
+      <h2>5 道题，检验你是否学会了拆解</h2>
+      <p>答完即可获得「游戏化学习设计师」认证徽章，并领取配套游戏。</p>
+    </div>
+    <div class="quiz-shell card" id="quiz-shell"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div><b>🏝️ 浮岛大富翁 · 游戏化学习拆解课</b><p>由《大富翁教学游戏.mp4》内容拆解生成。配套学习游戏支持自定义上传学习内容，所有题目与进度都保存在本机浏览器，无需联网。</p></div>
+    <a class="btn btn-primary btn-md" href="{{LINK_GAME}}" target="_blank" rel="noopener">🎮 开始我的第一局 →</a>
+  </div>
+</footer>
+
+<div id="fx-canvas-wrap"><canvas id="fx-canvas" width="1400" height="900"></canvas></div>
+
+<script>
+{{FILE:main.js}}
+</script>
+</body>
+</html>

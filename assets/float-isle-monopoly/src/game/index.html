@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浮岛大富翁 · 学习游戏</title>
+<style>
+{{FILE:style.css}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= 首页 ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="bg">
+      <div class="bg-img home-bg"></div>
+      <div class="home-veil"></div>
+    </div>
+    <div class="floaters" id="home-floaters"></div>
+
+    <div class="home-left">
+      <div class="brand-pill">✨ 3D 浮岛 · 学习大富翁</div>
+      <h1 class="home-title"><span>浮岛大富翁</span><em>知识远征</em></h1>
+      <p class="home-tag">把每一道题，变成一次冒险。</p>
+      <p class="home-desc">掷骰子、闯浮岛、答题抢地标、养成小奶龙。支持上传自己的题库，4 人同屏开黑——在欢声笑语里，把一整套题刷完。</p>
+      <div class="home-ctas">
+        <button id="btn-go-setup" class="btn btn-primary btn-xl ripple">🚀 开始冒险</button>
+        <a class="btn btn-ghost btn-xl" href="{{LINK_LEARN}}" target="_blank" rel="noopener">📖 游戏化学习指南</a>
+      </div>
+      <div class="home-feats">
+        <span>🏰 答题抢地标</span><span>⚡ 极速暴击</span><span>🐉 养成小奶龙</span><span>📤 自定义上传题库</span>
+      </div>
+    </div>
+
+    <div class="home-mascot">
+      <div class="mascot-bubble">答对题目，我就长大啦！</div>
+      <img src="{{A:pet_dragon}}" alt="小奶龙" draggable="false">
+      <div class="mascot-glow"></div>
+    </div>
+
+    <div class="home-bottom">
+      <button id="btn-home-wrong" class="chip-btn">📕 错题本 <b id="home-wrong-n">0</b></button>
+      <button id="btn-home-banks" class="chip-btn">🗂️ 题库管理</button>
+      <button id="btn-home-rules" class="chip-btn">❓ 玩法规则</button>
+      <button id="btn-home-sound" class="chip-btn">🔊 音效：开</button>
+    </div>
+    <div class="home-version">v1.0 · 离线可玩 · 进度自动保存在本机</div>
+  </section>
+
+  <!-- ================= 准备页 ================= -->
+  <section id="scr-setup" class="screen">
+    <div class="bg">
+      <div class="bg-img setup-bg"></div>
+      <div class="veil-dark"></div>
+    </div>
+    <header class="setup-head">
+      <button class="btn btn-ghost btn-sm" id="btn-setup-back">← 返回首页</button>
+      <div class="setup-title">冒险准备</div>
+      <div class="steps">
+        <div class="step-dot active" data-step="1"><b>1</b><span>角色与对手</span></div>
+        <i class="step-line"></i>
+        <div class="step-dot" data-step="2"><b>2</b><span>题库与规则</span></div>
+      </div>
+      <button class="chip-btn" id="btn-setup-sound">🔊 音效：开</button>
+    </header>
+
+    <div class="setup-body">
+      <!-- STEP 1 -->
+      <div id="setup-step-1" class="setup-step">
+        <div class="s1-top">
+          <div class="field-row">
+            <label>冒险人数</label>
+            <div class="seg" id="seg-count">
+              <button data-v="2">2 人</button><button data-v="3">3 人</button><button data-v="4">4 人</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label>电脑难度</label>
+            <div class="seg" id="seg-diff">
+              <button data-v="easy">轻松</button><button data-v="normal">标准</button><button data-v="hard">大师</button>
+            </div>
+          </div>
+          <div class="s1-hint">💡 每个座位都能切换成「玩家」或「电脑」。教室大屏同屏，最多 4 队轮流掷骰。</div>
+        </div>
+        <div class="s1-cards" id="s1-cards"></div>
+        <div class="s1-foot">
+          <button class="btn btn-ghost btn-lg" id="btn-s1-random">🎲 随机阵容</button>
+          <div class="s1-foot-right">
+            <span class="s1-tip">点两侧箭头或头像，可以更换 5 位主角</span>
+            <button class="btn btn-primary btn-lg" id="btn-s1-next">下一步：选择题库 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="setup-step-2" class="setup-step hidden">
+        <div class="s2-left">
+          <h3 class="sec-title"><i>1</i>选择学科题库</h3>
+          <div class="bank-grid" id="bank-grid"></div>
+          <div class="bank-preview" id="bank-preview"></div>
+          <div class="s2-bank-actions">
+            <button id="btn-open-upload" class="btn btn-gold btn-md">📤 上传自定义题库</button>
+            <button id="btn-open-bankmgr" class="btn btn-ghost btn-md">🗂️ 管理我的题库</button>
+            <button id="btn-open-wrong" class="btn btn-ghost btn-md">📕 查看错题本</button>
+          </div>
+        </div>
+        <div class="s2-right">
+          <h3 class="sec-title"><i>2</i>对局设置</h3>
+          <div class="opt-row"><label>回合数</label><div class="seg" id="seg-rounds"><button data-v="6">6 回合</button><button data-v="10">10 回合</button><button data-v="15">15 回合</button></div></div>
+          <div class="opt-row"><label>答题限时</label><div class="seg" id="seg-timer"><button data-v="10">10 秒</button><button data-v="15">15 秒</button><button data-v="20">20 秒</button></div></div>
+          <div class="opt-row"><label>音效</label><div class="seg" id="seg-sound"><button data-v="on">开启</button><button data-v="off">关闭</button></div></div>
+          <div class="summary-card" id="s2-summary"></div>
+          <button class="btn btn-primary btn-xl btn-start" id="btn-start-game">🚀 开始冒险</button>
+          <div class="s2-tip">空格键掷骰 · 5 秒内答对触发「极速暴击」 · 错题自动进入错题本</div>
+          <button class="btn btn-ghost btn-sm" id="btn-s2-back">← 上一步：调整角色</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 游戏页 ================= -->
+  <section id="scr-game" class="screen">
+    <div class="bg">
+      <div class="bg-img game-bg" id="game-bg"></div>
+      <div class="game-veil"></div>
+    </div>
+    <svg id="board-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="tiles"></div>
+    <div id="tokens"></div>
+
+    <div id="hud-top">
+      <div class="hud-pill round-pill"><span class="hp-ico">🏁</span><span id="hud-round">第 1 / 10 回合</span></div>
+      <div class="hud-pill bank-pill"><span id="hud-bank-ico">💻</span><span id="hud-bank">信息科技 · 七年级</span></div>
+      <div class="hud-pill turn-pill" id="hud-turn">轮到 <b>星野</b></div>
+    </div>
+
+    <div id="hud-players"></div>
+
+    <div id="hud-right">
+      <button class="icon-btn" id="btn-game-rules" title="玩法规则">❓</button>
+      <button class="icon-btn" id="btn-game-sound" title="音效开关">🔊</button>
+      <button class="icon-btn" id="btn-game-menu" title="菜单">☰</button>
+    </div>
+
+    <div id="log-box">
+      <div class="log-title">📜 战报</div>
+      <div id="log-list"></div>
+    </div>
+
+    <div id="roll-dock">
+      <div id="roll-hint">按 <kbd>空格</kbd> 掷骰子</div>
+      <button id="btn-roll" class="btn-roll"><span class="dice-ico">🎲</span><span id="btn-roll-text">掷骰子</span></button>
+    </div>
+
+    <div id="banner"></div>
+    <div id="tile-tip"></div>
+  </section>
+
+  <!-- 全局飘字（首页 / 准备页 / 游戏页通用） -->
+  <div id="toasts"></div>
+
+  <!-- 骰子层 -->
+  <div id="dice-veil" class="hidden">
+    <div class="dice-stage">
+      <div class="dice3d" id="dice3d"></div>
+      <div class="dice-result" id="dice-result">5 点</div>
+    </div>
+  </div>
+
+  <!-- 模态层 -->
+  <div id="modal-root"></div>
+  <div id="fx-layer"><canvas id="fx-canvas" width="1600" height="900"></canvas></div>
+  <div id="print-area"></div>
+
+  <div id="rotate-hint">
+    <div class="rh-card">
+      <div class="rh-ico">📱↻</div>
+      <h3>请横屏游玩</h3>
+      <p>把设备横过来，浮岛会更美，棋盘也更清楚。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{{FILE:data.js}}
+</script>
+<script>
+{{FILE:engine.js}}
+</script>
+<script>
+{{FILE:ui.js}}
+</script>
+</body>
+</html>
